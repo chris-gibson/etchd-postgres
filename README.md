@@ -1,7 +1,13 @@
 # etchd-postgres
 
-The Postgres store for etchd-base. It depends on no Postgres driver: it talks to a small `SqlClient`
+The Postgres store for [etchd-base](https://github.com/chris-gibson/etchd-base). It depends on no Postgres driver: it talks to a small `SqlClient`
 interface, and `fromPg` adapts a node-postgres `Pool` to it.
+
+```sh
+npm install etchd-base etchd-postgres pg
+```
+
+Needs Node 26 or later.
 
 ```ts
 import pg from 'pg';
@@ -66,3 +72,18 @@ The test run starts a throwaway Postgres 17 container on a free port, runs every
 then removes it, even when tests fail. Docker must be running. Set `ETCHD_TEST_DATABASE_URL` to test
 against an existing database instead; the tests drop and recreate the "Resources", "Journal" and "IdempotentResources"
 tables in it.
+
+## Releasing
+
+1. In a PR, set the new version with `npm version <version> --no-git-tag-version`, and merge it.
+2. Tag that commit on `main` as `v<version>` and push the tag. CI runs again, then the package is staged on npm.
+3. Approve the staged version on npmjs.com. Nothing is public until then.
+
+For a prerelease, use a version such as `0.2.0-beta.1`. It is staged under the `next` tag, so only people who run
+`npm install etchd-postgres@next` get it.
+
+GitHub signs in to npm as a trusted publisher, so there is no npm token to store.
+
+## License
+
+[MIT](LICENSE)
